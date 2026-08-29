@@ -26,6 +26,10 @@ void Modules::add(Module *m) {
     }
 }
 
+int Modules::getCurrentModuleNum() {
+    return moduleNum;
+}
+
 Module *Modules::getCurrentModule() {
     if(moduleNum != -1) {
         return this->modules[moduleNum];

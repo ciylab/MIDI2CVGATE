@@ -27,8 +27,11 @@ class Modules {
         void updatePage(Module m);
         /** Fonction d'ajout des modules.*/
         void add(Module *m);
+        /** Retourne le numéro du module courant.*/
+        int getCurrentModuleNum();
         /** Retourne le module affiché.*/
         Module *getCurrentModule();
+        /** Usage uniquement pour les midi PC. */
         void setCurrentModule(int number);
         /** Retourne le nombre de modules.*/
         int getSize() {
