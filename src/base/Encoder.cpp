@@ -55,9 +55,18 @@ void Encoder::handlePress_value() {
     Encoder::handleRotate_value(0);
 }
 
+void calibrate(int8_t rotation) {
+    if(rotation < 0) {
+        Module::referenceC4cv--;
+    } else if(0 < rotation) {
+        Module::referenceC4cv++;
+    }
+}
+
 void Encoder::handleRotate_value(int8_t rotation) {
     Module *m = ms.getCurrentModule();
     if(ms.moduleNum == -1) {
+        calibrate(rotation);
         return;
     }
     if(!show) {

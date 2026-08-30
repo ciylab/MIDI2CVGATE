@@ -4,6 +4,8 @@ extern int cursorNum;
 extern int bufferedCursorNum;
 extern bool show;
 
+int Module::referenceC4cv = 3276;
+
 Module::Module() {
     int i;
     this->size = 0;
@@ -13,12 +15,18 @@ Module::Module() {
     this->page[i] = '\0';
 }
 
-Module::Module(char name[8], uint8_t pin_out, uint8_t channel_in): Module() {
+Module::Module(
+        char name[8], uint8_t pin_out, uint8_t channel_in): Module() {
     Parameter::copy(name, this->name, 8);
     this->pin_out = pin_out;
     this->channel_in = channel_in;
     pinMode(this->pin_out, OUTPUT); 
     digitalWrite(this->pin_out, LOW);
+}
+
+void Module::send_pitch(int ch, byte pitch) {
+    int cv = (int) (round(1. * Module::referenceC4cv * pitch / 48));
+    Module::send_cv(ch, cv);
 }
 
 void Module::updatePage(Parameter p) {

@@ -53,6 +53,8 @@ class Module {
         uint8_t pin_out;
         /** Numéro de canal MIDI en entrée. */
         uint8_t channel_in;
+        /** La valeur de référence pour calibrer C4. */
+        static int referenceC4cv;
         /** Constructeur vide utilisé par défaut. */
         Module();
         /** 
@@ -95,6 +97,11 @@ class Module {
          * Fonction du DAC.
          */
         static void send_cv(int ch, int cv) {
+            if(cv < 0) {
+                cv = 0;
+            } else if(4095 < cv) {
+                cv = 4095;
+            }
             digitalWrite(SS, LOW);
             if (ch == 0) {
                 SPI.transfer((cv >> 8) | 0x30);  // H0x30=OUTA/1x
@@ -104,6 +111,10 @@ class Module {
             SPI.transfer(cv & 0xff);
             digitalWrite(SS, HIGH);
         }
+        /**
+         * Joue la note
+         */
+        static void send_pitch(int ch, byte pitch);
         /**
          * @brief Retourne le nombre de paramètres. 
          *

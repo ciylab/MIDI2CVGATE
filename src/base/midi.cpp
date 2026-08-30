@@ -28,14 +28,8 @@ void midi_init() {
  * Fonction qui réagit aux entrées de Note On.
  */
 void handleNoteOn(byte channel, byte pitch, byte velocity) {
-    if(ms.getCurrentModuleNum() != 2) { // ARP
-        ms.modules[2]->handleNoteOn(channel, pitch, velocity);
-    }
-    if(ms.getCurrentModuleNum() != 3) { // LOOP
-        ms.modules[3]->handleNoteOn(channel, pitch, velocity);
-    }
-    if(ms.getCurrentModule() != NULL) {
-        ms.getCurrentModule()->handleNoteOn(channel, pitch, velocity);
+    for(int i = 0; i < 4; i++) {
+        ms.modules[i]->handleNoteOn(channel, pitch, velocity);
     }
 }
 
@@ -43,14 +37,8 @@ void handleNoteOn(byte channel, byte pitch, byte velocity) {
  * Fonction qui réagit aux entrées de Note Off.
  */
 void handleNoteOff(byte channel, byte pitch, byte velocity) {
-    if(ms.getCurrentModuleNum() != 2) { // ARP
-        ms.modules[2]->handleNoteOff(channel, pitch, velocity);
-    }
-    if(ms.getCurrentModuleNum() != 3) { // LOOP
-        ms.modules[3]->handleNoteOff(channel, pitch, velocity);
-    }
-    if(ms.getCurrentModule() != NULL) {
-        ms.getCurrentModule()->handleNoteOff(channel, pitch, velocity);
+    for(int i = 0; i < 4; i++) {
+        ms.modules[i]->handleNoteOff(channel, pitch, velocity);
     }
 }
 

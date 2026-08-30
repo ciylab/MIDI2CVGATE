@@ -41,7 +41,7 @@ void Arp::handleNoteOn(byte channel, byte pitch, byte velocity) {
         }
         pitch = 
             (pitch + 60 + this->parameters[4].value + randomize()) % 60; 
-        Module::send_cv(0, (int) round(4095. * pitch / NOTE_MAX));
+        Module::send_pitch(0, pitch);
         this->receive = true;
     }
 }
@@ -71,8 +71,9 @@ void Arp::play() {
         if(this->parameters[5].value <= pitch && 
                 pitch < this->parameters[6].value) {
             digitalWrite(this->pin_out, HIGH);
-            pitch = (pitch + 60 + this->parameters[4].value + randomize()) % 60; 
-            Module::send_cv(0, (int) round(4095. * pitch / NOTE_MAX));
+            pitch = 
+                (pitch + 60 + this->parameters[4].value + randomize()) % 60; 
+            Module::send_pitch(0, pitch);
             this->start_gate = tick;
         }
     } else if((int) (tick - start_gate) == this->parameters[3].value) {
