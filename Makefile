@@ -69,7 +69,7 @@ all: debug compile clean docs
 compile: $(SRCINO)
 	$(info **************** build $(VERSION))
 	@arduino-cli compile --warnings all -b $(FQBN) $(CFLAGS) --output-dir $(BIN_DIR)
-	@cp $(HEX) bin/firmware.hex
+	@cp $(HEX) bin/firmware_$(board).hex
 
 clean: 
 	$(info **************** delete unused binaries files) 
