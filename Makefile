@@ -1,9 +1,8 @@
 # D'après
 # https://github.com/digiampietro/arduino-makefile
-# Date : 22 juin 2026
+# Date : 26 décembre 2026
 #
-# Pour compiler les projets avec arduino-cli. 
-# Les options sont :
+# Pour compiler le projet avec arduino-cli les options de make sont :
 # - all
 # - compile
 # - clean
@@ -11,6 +10,8 @@
 # - help
 # - docs
 # - debug
+# avec pour l'écran oled=SSD1306 ou SH1106
+# et pour la carte board=nano ou every ou thinary
 
 PROJECT     := $(notdir $(CURDIR))
 VERSION     := $(shell git describe --abbrev=0)
