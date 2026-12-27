@@ -9,11 +9,12 @@
 #ifndef LOOPER_H
 #define LOOPER_H
 #include "../base/Module.h"
+#include "NoteStack.h"
 
 class Looper: public Module {
     private:
         byte pitchs[6 * 16];
-
+        NoteStack ns;
     public:
         /**
          * Constructeur pour la gestion des notes et des gates.

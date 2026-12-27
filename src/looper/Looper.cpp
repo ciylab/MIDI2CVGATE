@@ -26,7 +26,10 @@ void Looper::update(int cursorNum) {
 void Looper::handleNoteOn(byte channel, byte pitch, byte velocity) {
     if(this->parameters[0].value == channel && pitch <= NOTE_MAX) {
         Module::send_pitch(1, pitch);
-        digitalWrite(this->pin_out, HIGH);
+        if(ns.isEmpty()) {
+            digitalWrite(this->pin_out, HIGH);
+        }
+        ns.push(pitch);
         if(this->parameters[2].value) {
             this->pitchs[tick % (6 * this->parameters[1].value)] = pitch;
         } 
@@ -36,7 +39,12 @@ void Looper::handleNoteOn(byte channel, byte pitch, byte velocity) {
 
 void Looper::handleNoteOff(byte channel, byte pitch, byte velocity) {
     if(this->parameters[0].value == channel && pitch <= NOTE_MAX) {
-        digitalWrite(this->pin_out, LOW);
+        ns.remove(pitch);
+        if(ns.isEmpty()) {
+            digitalWrite(this->pin_out, LOW);
+        } else {
+            Module::send_pitch(1, ns.top());
+        }
         this->receive = false;
     }
 }
